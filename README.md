@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Little Hell Club
 
-## Getting Started
+Nowoczesna, wysokokonwertująca strona internetowa dla Little Hell Club, ekskluzywnego baru koktajlowego położonego w Polsce. Zbudowana z Next.js, Tailwind CSS i Framer Motion.
 
-First, run the development server:
+## Funkcje
 
+- **Ciemny Motyw Premium**: Paleta kolorów głęboki czarny (#0b0b0f), ciemny fiolet (#2a0a3d) i neonowy róż (#ff2e88)
+- **Responsywny Design**: Podejście mobile-first z płynnymi animacjami
+- **Interaktywne Komponenty**: Sekcja hero, galeria menu, formularz rezerwacji, suwak opinii
+- **Optymalizacja SEO**: Właściwe meta tagi i dane strukturalne
+- **Szybkie Ładowanie**: Zoptymalizowane zasoby i wydajność
+
+## Technologie
+
+- **Framework**: Next.js 15 z App Router
+- **Stylowanie**: Tailwind CSS
+- **Animacje**: Framer Motion
+- **Czcionki**: Playfair Display (serif) i Geist (sans-serif)
+- **TypeScript**: Pełna kontrola typów
+
+## Pierwsze Kroki
+
+1. Zainstaluj zależności:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Uruchom serwer deweloperski:
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Otwórz [http://localhost:3000](http://localhost:3000), aby zobaczyć stronę.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Struktura Projektu
 
-## Learn More
+```
+app/
+├── components/          # Reużywalne komponenty UI
+│   ├── Hero.tsx        # Pełnoekranowa sekcja hero
+│   ├── Navigation.tsx  # Przyklejany pasek nawigacji
+│   ├── About.tsx       # Sekcja O Nas
+│   ├── Menu.tsx        # Menu koktajli z filtrami
+│   ├── Reservation.tsx # Formularz rezerwacji
+│   ├── Gallery.tsx     # Galeria obrazów z lightbox
+│   ├── Testimonials.tsx# Suwak opinii klientów
+│   ├── Contact.tsx     # Informacje o lokalizacji i kontakcie
+│   └── Footer.tsx      # Stopka strony
+├── globals.css         # Globalne style i konfiguracja Tailwind
+├── layout.tsx          # Główny layout
+└── page.tsx            # Strona główna
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Dostosowywanie
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Kolory**: Modyfikuj niestandardowe właściwości CSS w `globals.css`
+- **Treść**: Aktualizuj tekst i dane w plikach komponentów
+- **Obrazy**: Zastąp placeholdery obrazów w folderze `public/`
+- **Czcionki**: Zmień importy czcionek w `layout.tsx`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Wdrożenie
 
-## Deploy on Vercel
+Wdróż na Vercel, Netlify lub dowolnym hostingu statycznym:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+npm run start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Licencja
+
+Ten projekt jest przeznaczony do celów demonstracyjnych.

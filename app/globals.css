@@ -3,24 +3,25 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --deep-black: #0b0b0f;
+  --dark-purple: #2a0a3d;
+  --neon-pink: #ff2e88;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-deep-black: var(--deep-black);
+  --color-dark-purple: var(--dark-purple);
+  --color-neon-pink: var(--neon-pink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-playfair);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: var(--deep-black);
     --foreground: #ededed;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
