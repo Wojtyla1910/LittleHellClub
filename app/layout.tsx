@@ -1,26 +1,43 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
+// latin-ext is required for Polish characters (ą, ę, ł, ś, ż...)
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
 
 const playfairDisplay = Playfair_Display({
   variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  subsets: ["latin", "latin-ext"],
 });
 
+const title = "Little Hell Club – projekt koncepcyjny strony klubu | Webbly";
+const description =
+  "Projekt koncepcyjny – autorska wizja strony internetowej klubu muzycznego Little Hell Club, przygotowana przez Webbly. To nie jest oficjalna strona lokalu.";
+
 export const metadata: Metadata = {
-  title: "Little Hell Club – Ekskluzywny Bar Koktajlowy",
-  description: "Zanurz się w ekskluzywne doświadczenie nocne w Little Hell Club, najlepszym barze koktajlowym w Polsce. Odkryj sygnaturowe drinki, VIP rezerwacje i niezapomniane wieczory w luksusowej, zmysłowej atmosferze.",
+  metadataBase: new URL("https://little-hell-club.netlify.app"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "pl_PL",
+    url: "/",
+    siteName: "Little Hell Club – projekt koncepcyjny Webbly",
+    title,
+    description,
+  },
+  twitter: { card: "summary_large_image" },
+  // Concept project: it must not show up in search results as a real venue.
+  robots: { index: false, follow: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0b0b0f",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -31,9 +48,10 @@ export default function RootLayout({
   return (
     <html
       lang="pl"
-      className={`${geistSans.variable} ${geistMono.variable} ${playfairDisplay.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${geistSans.variable} ${playfairDisplay.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-deep-black text-white">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

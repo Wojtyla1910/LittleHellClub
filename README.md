@@ -1,72 +1,64 @@
-# Little Hell Club
+# Little Hell Club – projekt koncepcyjny
 
-Nowoczesna, wysokokonwertująca strona internetowa dla Little Hell Club, ekskluzywnego baru koktajlowego położonego w Polsce. Zbudowana z Next.js, Tailwind CSS i Framer Motion.
+Autorska wizja strony internetowej klubu muzycznego, przygotowana przez [Webbly](https://webblystudio.pl/).
 
-## Funkcje
-
-- **Ciemny Motyw Premium**: Paleta kolorów głęboki czarny (#0b0b0f), ciemny fiolet (#2a0a3d) i neonowy róż (#ff2e88)
-- **Responsywny Design**: Podejście mobile-first z płynnymi animacjami
-- **Interaktywne Komponenty**: Sekcja hero, galeria menu, formularz rezerwacji, suwak opinii
-- **Optymalizacja SEO**: Właściwe meta tagi i dane strukturalne
-- **Szybkie Ładowanie**: Zoptymalizowane zasoby i wydajność
+To projekt demonstracyjny. Nie jest oficjalną stroną żadnego lokalu i nie powstał na zlecenie. Karta koktajli, cykle muzyczne i układ poziomów są przykładowe, a formularz rezerwacji niczego nie wysyła ani nie zapisuje. Strona ma ustawione `noindex`.
 
 ## Technologie
 
-- **Framework**: Next.js 15 z App Router
-- **Stylowanie**: Tailwind CSS
-- **Animacje**: Framer Motion
-- **Czcionki**: Playfair Display (serif) i Geist (sans-serif)
-- **TypeScript**: Pełna kontrola typów
+- Next.js 16 (App Router) i React 19
+- TypeScript
+- Tailwind CSS 4
+- Animacje w czystym CSS, bez dodatkowych bibliotek
 
-## Pierwsze Kroki
+## Uruchomienie
 
-1. Zainstaluj zależności:
 ```bash
 npm install
-```
-
-2. Uruchom serwer deweloperski:
-```bash
 npm run dev
 ```
 
-3. Otwórz [http://localhost:3000](http://localhost:3000), aby zobaczyć stronę.
+Strona działa pod adresem [http://localhost:3000](http://localhost:3000). Wersja produkcyjna: `npm run build`, potem `npm run start`. Kontrola kodu: `npm run lint`.
 
-## Struktura Projektu
+## Struktura
 
 ```
 app/
-├── components/          # Reużywalne komponenty UI
-│   ├── Hero.tsx        # Pełnoekranowa sekcja hero
-│   ├── Navigation.tsx  # Przyklejany pasek nawigacji
-│   ├── About.tsx       # Sekcja O Nas
-│   ├── Menu.tsx        # Menu koktajli z filtrami
-│   ├── Reservation.tsx # Formularz rezerwacji
-│   ├── Gallery.tsx     # Galeria obrazów z lightbox
-│   ├── Testimonials.tsx# Suwak opinii klientów
-│   ├── Contact.tsx     # Informacje o lokalizacji i kontakcie
-│   └── Footer.tsx      # Stopka strony
-├── globals.css         # Globalne style i konfiguracja Tailwind
-├── layout.tsx          # Główny layout
-└── page.tsx            # Strona główna
+├── components/          # Sekcje strony
+│   ├── Navigation.tsx   # Nagłówek i menu mobilne
+│   ├── LevelRail.tsx    # Wskaźnik poziomu (duże ekrany)
+│   ├── Hero.tsx         # Poziom 0: wejście
+│   ├── Club.tsx         # Opis klubu
+│   ├── Bar.tsx          # Poziom −1: karta koktajli z filtrami
+│   ├── Music.tsx        # Poziom −2: cykle muzyczne
+│   ├── Gallery.tsx      # Galeria z podglądem zdjęć
+│   ├── Booking.tsx      # Poziom −3: pokazowy formularz
+│   ├── AboutProject.tsx # Informacje o projekcie
+│   └── Footer.tsx
+├── images/              # Zdjęcia
+├── content.ts           # Teksty i dane sekcji
+├── globals.css          # Kolory, typografia, animacje
+├── layout.tsx           # Fonty i metadane
+└── page.tsx
 ```
 
-## Dostosowywanie
+## Zdjęcia
 
-- **Kolory**: Modyfikuj niestandardowe właściwości CSS w `globals.css`
-- **Treść**: Aktualizuj tekst i dane w plikach komponentów
-- **Obrazy**: Zastąp placeholdery obrazów w folderze `public/`
-- **Czcionki**: Zmień importy czcionek w `layout.tsx`
+Wszystkie zdjęcia pochodzą z Unsplash i są używane na [licencji Unsplash](https://unsplash.com/license).
 
-## Wdrożenie
-
-Wdróż na Vercel, Netlify lub dowolnym hostingu statycznym:
-
-```bash
-npm run build
-npm run start
-```
-
-## Licencja
-
-Ten projekt jest przeznaczony do celów demonstracyjnych.
+| Plik | Autor | Źródło |
+|---|---|---|
+| `hero.jpg` | Aleksandr Popov | [9vDdkxSCAD4](https://unsplash.com/photos/9vDdkxSCAD4) |
+| `bar.jpg` | Sam Mar | [OQOKSsj8QME](https://unsplash.com/photos/OQOKSsj8QME) |
+| `dj.jpg` | Marcela Laskoski | [YrtFlrLo2DQ](https://unsplash.com/photos/YrtFlrLo2DQ) |
+| `swiatla.jpg` | Valentin Bonjour | [TIdqm0Cl8UA](https://unsplash.com/photos/TIdqm0Cl8UA) |
+| `parkiet.jpg` | Aleksandr Popov | [vCbKwN2IXT4](https://unsplash.com/photos/vCbKwN2IXT4) |
+| `kule.jpg` | Aleksandr Popov | [2XKAUkbq218](https://unsplash.com/photos/2XKAUkbq218) |
+| `konsola.jpg` | Axel Gallay | [M4slMgYblGs](https://unsplash.com/photos/M4slMgYblGs) |
+| `tlum.jpg` | Fred Moon | [hjtaJzcANL4](https://unsplash.com/photos/hjtaJzcANL4) |
+| `drink-slodki-grzech.jpg` | Ari Agustian | [m0vjCa_XwqI](https://unsplash.com/photos/m0vjCa_XwqI) |
+| `drink-pierwszy-krag.jpg` | Caramel | [21U6ZjdWpLg](https://unsplash.com/photos/21U6ZjdWpLg) |
+| `drink-czerwona-godzina.jpg` | Kike Salazar N | [1fY6BUN7ZOo](https://unsplash.com/photos/1fY6BUN7ZOo) |
+| `drink-czysciec.jpg` | Amin Ramezani | [97DxxxqGzxY](https://unsplash.com/photos/97DxxxqGzxY) |
+| `drink-aureola.jpg` | Alexanderafan | [zId_SxmK9OI](https://unsplash.com/photos/zId_SxmK9OI) |
+| `drink-ostatni-krag.jpg` | Hanxiao Xu | [lK1mIl7xeSM](https://unsplash.com/photos/lK1mIl7xeSM) |

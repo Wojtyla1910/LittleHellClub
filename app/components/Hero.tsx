@@ -1,66 +1,54 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import Link from 'next/link';
+import Image from 'next/image';
+import hero from '../images/hero.jpg';
+import { levels } from '../content';
 
 export default function Hero() {
   return (
-    <section className="relative h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Video/Image Placeholder */}
-      <div className="absolute inset-0 bg-gradient-to-b from-dark-purple to-deep-black">
-        {/* Placeholder for video or image */}
-        <div className="absolute inset-0 bg-black opacity-50"></div>
-      </div>
+    <section
+      id="wejscie"
+      className="relative -mt-16 flex min-h-[max(36rem,calc(100svh-2.25rem))] flex-col overflow-hidden pt-16"
+    >
+      <Image
+        src={hero}
+        alt=""
+        fill
+        preload
+        placeholder="blur"
+        sizes="(max-width: 640px) 640px, (max-aspect-ratio: 3/2) 150vh, 100vw"
+        quality={60}
+        className="drift object-cover object-[52%_50%]"
+      />
+      <div className="absolute inset-0 bg-linear-to-b from-deep-black/80 via-deep-black/40 to-deep-black" />
 
-      {/* Content */}
-      <div className="relative z-10 text-center px-4 max-w-4xl">
-        <motion.h1
-          className="text-6xl md:text-8xl font-serif font-bold mb-4 bg-gradient-to-r from-neon-pink to-dark-purple bg-clip-text text-transparent"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-        >
-          Little Hell Club
-        </motion.h1>
-        <motion.p
-          className="text-xl md:text-2xl mb-8 text-gray-300"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-        >
-          Ekskluzywne koktajle. Noc, której nie zapomnisz.
-        </motion.p>
-        <motion.div
-          className="flex flex-col sm:flex-row gap-4 justify-center"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.4 }}
-        >
-          <Link
-            href="#reservation"
-            className="bg-neon-pink hover:bg-pink-600 text-black font-semibold py-3 px-8 rounded-full transition-colors duration-300"
-          >
-            Zarezerwuj Stolik
-          </Link>
-          <Link
-            href="#menu"
-            className="border-2 border-neon-pink text-neon-pink hover:bg-neon-pink hover:text-black font-semibold py-3 px-8 rounded-full transition-all duration-300"
-          >
-            Zobacz Menu
-          </Link>
-        </motion.div>
-      </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-      >
-        <div className="w-6 h-10 border-2 border-white rounded-full flex justify-center">
-          <div className="w-1 h-3 bg-white rounded-full mt-2"></div>
+      <div className="shell relative flex grow flex-col items-center justify-center py-12 text-center">
+        <h1 className="neon neon-on text-[clamp(3.5rem,1.6rem+9vw,8.5rem)] leading-[1.02] font-bold">
+          <span className="whitespace-nowrap">Little Hell</span> Club
+        </h1>
+        <p className="mt-6 max-w-xl text-lg sm:text-2xl">
+          Bar, parkiet i loże. Trzy poziomy pod ulicą i neon, który prowadzi w dół.
+        </p>
+        <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
+          <a href="#rezerwacja" className="btn btn-solid">
+            Zarezerwuj miejsce
+          </a>
+          <a href="#bar" className="btn btn-line">
+            Zobacz kartę
+          </a>
         </div>
-      </motion.div>
+      </div>
+
+      <ul className="shell relative flex justify-center gap-5 pb-8 sm:gap-14">
+        {levels.slice(1).map(({ id, sign, name }) => (
+          <li key={id}>
+            <a href={`#${id}`} className="flex min-h-11 items-baseline gap-2 hover:text-neon-soft">
+              <span className="font-serif text-2xl font-bold text-neon-soft lining-nums sm:text-3xl">
+                {sign}
+              </span>
+              <span className="sm:text-lg">{name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

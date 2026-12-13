@@ -1,81 +1,96 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { useState } from 'react';
-
-const images = [
-  { id: 1, src: '/placeholder1.jpg', alt: 'Cocktail bar interior' },
-  { id: 2, src: '/placeholder2.jpg', alt: 'Signature cocktail' },
-  { id: 3, src: '/placeholder3.jpg', alt: 'VIP lounge' },
-  { id: 4, src: '/placeholder4.jpg', alt: 'Nightlife atmosphere' },
-  { id: 5, src: '/placeholder5.jpg', alt: 'Bartender at work' },
-  { id: 6, src: '/placeholder6.jpg', alt: 'Cocktail close-up' },
-];
+import Image from 'next/image';
+import { useRef, useState } from 'react';
+import { photos } from '../content';
 
 export default function Gallery() {
-  const [selectedImage, setSelectedImage] = useState<typeof images[0] | null>(null);
+  const lightbox = useRef<HTMLDialogElement>(null);
+  const [index, setIndex] = useState<number | null>(null);
+  const photo = index === null ? null : photos[index];
+
+  const open = (next: number) => {
+    setIndex(next);
+    lightbox.current?.showModal();
+  };
+  const step = (by: number) =>
+    setIndex((current) => ((current ?? 0) + by + photos.length) % photos.length);
 
   return (
-    <section id="gallery" className="py-20 px-4 bg-dark-purple/20">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          className="text-center mb-12"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4 bg-gradient-to-r from-neon-pink to-dark-purple bg-clip-text text-transparent">
-            Galeria
-          </h2>
-          <p className="text-xl text-gray-300">Spojrzenie na nasz świat</p>
-        </motion.div>
-
-        <div className="columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
-          {images.map((image, index) => (
-            <motion.div
-              key={image.id}
-              className="break-inside-avoid cursor-pointer"
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              whileHover={{ scale: 1.05 }}
-              onClick={() => setSelectedImage(image)}
-            >
-              <div className="bg-gradient-to-br from-dark-purple to-deep-black rounded-lg overflow-hidden aspect-square flex items-center justify-center text-neon-pink text-4xl hover:shadow-lg hover:shadow-neon-pink/20 transition-all duration-300">
-                🖼️
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Lightbox */}
-        {selectedImage && (
-          <motion.div
-            className="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            onClick={() => setSelectedImage(null)}
-          >
-            <motion.div
-              className="max-w-4xl max-h-full"
-              initial={{ scale: 0.8 }}
-              animate={{ scale: 1 }}
-            >
-              <div className="bg-gradient-to-br from-dark-purple to-deep-black rounded-lg overflow-hidden aspect-square flex items-center justify-center text-neon-pink text-8xl">
-                🖼️
-              </div>
+    <section id="galeria" className="py-20 md:py-28">
+      <div className="shell">
+        <h2 className="title">Nastrój wieczoru</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-mist">
+          Zdjęcia ilustracyjne, które wyznaczyły kolory i światło całej strony.
+        </p>
+        <ul className="mt-10 grid auto-rows-[9.5rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] md:grid-cols-4 md:gap-4 lg:auto-rows-[17rem]">
+          {photos.map(({ image, alt, className }, i) => (
+            <li key={image.src} className={className}>
               <button
-                className="absolute top-4 right-4 text-white text-2xl hover:text-neon-pink"
-                onClick={() => setSelectedImage(null)}
+                type="button"
+                aria-haspopup="dialog"
+                aria-label={`Powiększ zdjęcie: ${alt}`}
+                onClick={() => open(i)}
+                className="group relative block size-full overflow-hidden rounded-lg"
               >
-                ✕
+                <Image
+                  src={image}
+                  alt=""
+                  fill
+                  placeholder="blur"
+                  sizes="(min-width: 1216px) 560px, (min-width: 768px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+                />
               </button>
-            </motion.div>
-          </motion.div>
-        )}
+            </li>
+          ))}
+        </ul>
       </div>
+
+      <dialog
+        ref={lightbox}
+        aria-label="Powiększone zdjęcie"
+        onClose={() => setIndex(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) lightbox.current?.close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowRight') step(1);
+          if (event.key === 'ArrowLeft') step(-1);
+        }}
+        className="m-auto max-h-none max-w-none bg-transparent text-white backdrop:bg-black/90"
+      >
+        {photo && (
+          <figure className="flex w-[min(92vw,70rem)] flex-col items-center">
+            <Image
+              key={photo.image.src}
+              src={photo.image}
+              alt={photo.alt}
+              placeholder="blur"
+              sizes="92vw"
+              className="h-auto max-h-[72dvh] w-auto max-w-full rounded-lg"
+            />
+            <figcaption aria-live="polite" className="mt-4 text-center">
+              {photo.alt}
+            </figcaption>
+          </figure>
+        )}
+        <div className="mt-4 flex justify-center gap-2 p-1">
+          <button type="button" className="btn btn-line px-3 text-sm sm:px-6 sm:text-base" onClick={() => step(-1)}>
+            Poprzednie
+          </button>
+          <button type="button" className="btn btn-line px-3 text-sm sm:px-6 sm:text-base" onClick={() => step(1)}>
+            Następne
+          </button>
+          <button
+            type="button"
+            className="btn btn-solid px-3 text-sm sm:px-6 sm:text-base"
+            onClick={() => lightbox.current?.close()}
+          >
+            Zamknij
+          </button>
+        </div>
+      </dialog>
     </section>
   );
 }
