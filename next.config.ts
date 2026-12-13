@@ -1,10 +1,13 @@
 import type { NextConfig } from "next";
+import { imageWidths } from "./image-widths.mjs";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
-    // 60: large darkened backgrounds, 75: everything else
-    qualities: [60, 75],
+    loader: "custom",
+    loaderFile: "./image-loader.ts",
+    deviceSizes: imageWidths,
+    imageSizes: [],
   },
 };
 

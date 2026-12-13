@@ -10,8 +10,7 @@ export default function Music() {
         alt=""
         fill
         placeholder="blur"
-        sizes="(max-width: 640px) 640px, (max-aspect-ratio: 3/2) 150vh, 100vw"
-        quality={60}
+        sizes="(max-width: 640px) 400px, (max-aspect-ratio: 3/2) 150vh, 100vw"
         className="object-cover object-[40%_50%]"
       />
       <div className="absolute inset-0 bg-linear-to-b from-black via-deep-black/65 to-deep-black" />

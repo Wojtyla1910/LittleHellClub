@@ -46,6 +46,8 @@ app/
 
 Wszystkie zdjęcia pochodzą z Unsplash i są używane na [licencji Unsplash](https://unsplash.com/license).
 
+Oryginały leżą w `app/images/`. Po dodaniu lub podmianie zdjęcia uruchom `npm run images`, które przygotuje rozmiary WebP w `public/img/`.
+
 | Plik | Autor | Źródło |
 |---|---|---|
 | `hero.jpg` | Aleksandr Popov | [9vDdkxSCAD4](https://unsplash.com/photos/9vDdkxSCAD4) |
