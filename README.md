@@ -46,6 +46,8 @@ app/
 
 Wszystkie zdjęcia pochodzą z Unsplash i są używane na [licencji Unsplash](https://unsplash.com/license).
 
+Pliki `hero-*.avif` to gotowe wersje `hero.jpg` (AVIF, jakość 42). `hero-phone.avif` to wycinek 5:6 na telefony: 1223 × 1467 px od x = 508, zmniejszony do 667 × 800. Po zmianie `hero.jpg` trzeba przygotować je ponownie.
+
 | Plik | Autor | Źródło |
 |---|---|---|
 | `hero.jpg` | Aleksandr Popov | [9vDdkxSCAD4](https://unsplash.com/photos/9vDdkxSCAD4) |
