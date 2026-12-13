@@ -10,7 +10,7 @@ export default function Music() {
         alt=""
         fill
         placeholder="blur"
-        sizes="(max-width: 640px) 640px, (max-aspect-ratio: 3/2) 150vh, 100vw"
+        sizes="(max-width: 640px) 400px, (max-aspect-ratio: 3/2) 150vh, 100vw"
         quality={60}
         className="object-cover object-[40%_50%]"
       />

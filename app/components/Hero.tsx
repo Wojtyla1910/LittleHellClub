@@ -13,8 +13,9 @@ export default function Hero() {
         alt=""
         fill
         preload
+        fetchPriority="high"
         placeholder="blur"
-        sizes="(max-width: 640px) 640px, (max-aspect-ratio: 3/2) 150vh, 100vw"
+        sizes="(max-width: 640px) 400px, (max-aspect-ratio: 3/2) 150vh, 100vw"
         quality={60}
         className="drift object-cover object-[52%_50%]"
       />
